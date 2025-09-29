@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Beckham Muff</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0e0e0e;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      letter-spacing: 3px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      cursor: pointer;
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 3px;
+      background: #fff;
+      transition: all 0.4s ease;
+    }
+
+    /* Hamburger animation to X */
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero p {
+      color: #aaa;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 120px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      animation: fade 3s infinite;
+    }
+
+    @keyframes fade {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Fullscreen Menu */
+    .fullscreen-menu {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+      transition: left 0.5s ease;
+      z-index: 1050;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px;
+    }
+
+    .fullscreen-menu.active {
+      left: 0;
+    }
+
+    /* Side image square */
+    .menu-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .menu-image img {
+      width: 500px;
+      height: 500px;
+      object-fit: cover;
+      animation: slideIn 0.8s ease forwards;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Menu links */
+    .menu-links {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-left: 40px;
+    }
+
+    .menu-links ul {
+      list-style: none;
+    }
+
+    .menu-links ul li {
+      margin: 20px 0;
+    }
+
+    .menu-links ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+    .menu-links ul li a:hover {
+      color: #ff9800;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .menu-image img {
+        width: 120px;
+        height: 120px;
+      }
+      .menu-links ul li a {
+        font-size: 1.4rem;
+      }
+      .fullscreen-menu {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .menu-links {
+        padding-left: 0;
+        align-items: center;
+      }
+    }
+
+    /* ABOUT */
+      /* ABOUT SECTION */
+      .about {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      background: url("https://i.pinimg.com/736x/5a/ae/32/5aae3219bde23a58e65d686b948a3058.jpg") no-repeat center center / cover;
+      background-attachment: fixed;
+    }
+
+    .about-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1900px;
+      width: 150%;
+      gap: 40px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      height: 700px;
+      
+    }
+
+    /* LEFT IMAGE */
+    .about-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+
+    /* RIGHT CONTENT */
+    .about-content {
+      flex: 1;
+    }
+
+    .about-content h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #ccc;
+    }
+
+    .about-content a {
+      color: #dadada;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .social-icons {
+      margin: 20px 0;
+    }
+
+    .social-icons a {
+      margin-right: 15px;
+      font-size: 22px;
+      color: #ff3c1c;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+    }
+
+    .contact-info {
+      margin-top: 20px;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .about-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-image img {
+        max-width: 300px;
+      }
+    }
+
+    /* service */
+    .services-section {
+      padding: 80px 0;
+      text-align: center;
+    }
+    .services-section h6 {
+      letter-spacing: 5px;
+      color: #aaa;
+    }
+    .services-section h2 {
+      font-weight: 700;
+      margin-bottom: 60px;
+    }
+    .service-box {
+      padding: 40px 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    .service-box:hover {
+      background-color: #1a1a1a;
+      transform: translateY(-10px);
+    }
+    .service-box i {
+      font-size: 40px;
+      margin-bottom: 20px;
+      color: #ff3c1c;
+    }
+    .service-box h4 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    /* project */
+    .project-section {
+      padding: 80px 0;
+    }
+    .project-text h6 {
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .project-text h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .project-text p {
+      color: #ccc;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .project-text a {
+      text-decoration: none;
+      color: #ff3c1c;
+      font-weight: 500;
+    }
+    .project-text a:hover {
+      text-decoration: underline;
+    }
+    .project-img img {
+      width: 100%;
+      border-radius: 10px;
+      height: 300px;
+    }
+
+    .skills-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 8%;
+      background: #0e0e0e;
+    }
+
+    .skills-content {
+      flex: 1 1 45%;
+      min-width: 300px;
+      margin-bottom: 30px;
+    }
+
+    .skills-content h4 {
+      color: #ff3c1c;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .skills-content h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #fffefe;
+    }
+
+    .skills-content p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #ffffff;
+    }
+
+    .skills-content .btn {
+      display: inline-block;
+      background: #1e90ff;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .skills-content .btn:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    .skills-circles {
+      flex: 1 1 45%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+    }
+
+    .circle-box {
+      text-align: center;
+    }
+
+    .circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      background: conic-gradient(#1e90ff 0%, #eee 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #222;
+      position: relative;
+      transition: background 0.3s linear;
+    }
+
+    .circle::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .circle i {
+      position: relative;
+      z-index: 2;
+    }
+
+    .circle-box h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #ffffff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .skills-section {
+        flex-direction: column;
+        padding: 40px 20px;
+      }
+      .skills-content, .skills-circles {
+        flex: 1 1 100%;
+      }
+    }
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      height: 300px;
+    }
+
+    .footer .social {
+      margin-bottom: 20px;
+    }
+
+    .footer .social a {
+      display: inline-block;
+      height: 50px;
+      width: 50px;
+      line-height: 50px;
+      background: #222;
+      color: #aaa;
+      border-radius: 50%;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .footer .social a:hover {
+      background: #ff3333;
+      color: #fff;
+    }
+
+    .footer h3 {
+      margin: 15px 0 5px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .footer p {
+      margin: 5px 0 20px;
+      font-size: 16px;
+      color: #ddd;
+    }
+
+    .footer .copyright {
+      font-size: 14px;
+      color: #888;
+      margin-top: 20px;
+    }
+
+    .footer .copyright i {
+      color: red;
+    }
+
+    .head {
+      text-align: center;
+      font-size: 32px;
+      font-weight: bold;
+      margin: 30px 0;
+    }
+
+    .timeline {
+      position: relative;
+      margin: 0 auto;
+      padding: 40px 0;
+      width: 80%;
+    }
+
+    /* vertical line */
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: #001f54;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .containerr {
+      padding: 20px 40px;
+      position: relative;
+      width: 50%;
+    }
+
+    /* round center markers */
+    .containerr::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      right: -13px;
+      background-color: #fff;
+      border: 3px solid #ff3c1c;
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+      transition: background-color 0.6s ease;
+    }
+
+    .containerr.active::after {
+      background-color: #ff3c1c;
+    }
+
+    .left { left: 0; }
+    .right { left: 50%; }
+    .right::after { left: -13px; }
+
+    .contentt {
+      padding: 20px;
+      background-color: #ff3c1c;
+      position: relative;
+      border-radius: 6px;
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+
+    /* Different animations */
+    .slide-left { transform: translateX(-150px); }
+    .slide-right { transform: translateX(150px); }
+    .zoom { transform: scale(0.5); }
+    .flip { transform: rotateY(90deg); }
+
+    /* Active states */
+    .show.slide-left { opacity: 1; transform: translateX(0); }
+    .show.slide-right { opacity: 1; transform: translateX(0); }
+    .show.zoom { opacity: 1; transform: scale(1); }
+    .show.flip { opacity: 1; transform: rotateY(0); }
+
+    .contentt h3 { margin: 0; font-size: 20px; font-weight: bold; }
+    .contentt p { margin: 5px 0 0; font-size: 16px; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/PRO.png" alt="profile">
+      PRASANTHINI
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p>HELLO! I'M</p>
+    <h1 id="changing-text">PRASANTHINI</h1>
+  </section>
+
+  <!-- Fullscreen Navigation -->
+  <nav class="fullscreen-menu" id="menu">
+    <div class="menu-image">
+      <img src="images/PRO.png" alt="profile">
+    </div>
+    <div class="menu-links">
+      <ul>
+        <li><a href="#" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#service" onclick="closeMenu()">Services</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Portfolio</a></li>
+        <li><a href="#skill" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <!-- LEFT IMAGE -->
+      <div class="about-image">
+        <img src="images/PRO.png" alt="Profile">
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="about-content">
+        <h1>Hi! I'm PRASANTHINI</h1>
+        <p>
+          Far far away, behind the word mountains, far from the countries Vokalia 
+          and Consonantia, there live the blind texts. Separated they live in.
+        </p>
+        <p><a href="file:///C:/Users/CADPOINT/Downloads/PRASANTHINI%20(1).pdf">Checkout my resume</a></p>
+
+        <!-- Social Icons -->
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Contact me here!</h3>
+          <p>Email: <a href="mailto:beckham@email">prasanthinimarul@gmail.com</a></p>
+          <p>Phone: <a href="tel:123456789">(123)-456-789</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Services Section -->
+ <section class="services-section" id="service">
+  <h6>WHAT I DO</h6>
+  <h2>My Services</h2>
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- Service 1 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-box">
+          <i class="fas fa-layer-group"></i>
+          <h4>UI/UX Design</h4>
+          <p>Mobile App Design<br>Responsive Design</p>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-box">
+          <i class="fas fa-cogs"></i>
+          <h4>Product Strategy</h4>
+          <p>Design Sprints<br>UX Strategy</p>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-box">
+          <i class="fas fa-code"></i>
+          <h4>Development</h4>
+          <p>HTML/CSS<br>Prototyping<br>User Testing</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<h6 style="text-align: center;font-family: Arial, sans-serif;letter-spacing: 5px;">PORTFOLIO</h6>
+ <h2 style="text-align: center;font-family: Arial, sans-serif;font-weight: 900;" > My Projects</h2>
+
+ <!-- Project Section -->
+ <section class="project-section" id="projects">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-md-6 project-img mb-4 mb-md-0">
+    <a href="https://rawcdn.githack.com/prasanthini123/Education_website/b26aeed9741894dd160c7c81b472220a689aa629/index.html">   <img src="images/pro1.png" alt="Project Image" data-aos="fade-up"></a> 
+      </div>
+
+      <!-- Right Text -->
+      <div class="col-md-6 project-text">
+        <h6>ILLUSTRATION</h6>
+        <h2>Even the all-powerful Pointing has no control</h2>
+        <p>Even the all-powerful Pointing has no control about the blind texts. It is an almost unorthographic life. One day however, a small line of blind text appeared.</p>
+        <a href="https://rawcdn.githack.com/prasanthini123/Education_website/b26aeed9741894dd160c7c81b472220a689aa629/index.html">View Project</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ <!-- Project Section -->
+ <section class="project-section" id="projects">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-md-6 project-text" >
+        <h6>ILLUSTRATION</h6>
+        <h2>Even the all-powerful Pointing has no control</h2>
+        <p>Even the all-powerful Pointing has no control about the blind texts. It is an almost unorthographic life. One day however, a small line of blind text appeared.</p>
+        <a href="https://rawcdn.githack.com/prasanthini123/Air_bender/85445d59f01bd9eb67f3989519d0cd672ecdb963/index.html">View Project</a>
+        
+      </div>
+
+      <!-- Right Text -->
+      <div  class="col-md-6 project-img mb-4 mb-md-0">
+     <a href="https://rawcdn.githack.com/prasanthini123/Air_bender/85445d59f01bd9eb67f3989519d0cd672ecdb963/index.html"> <img src="images/pro2.png" alt="Project Image" data-aos="fade-up"></a>  
+      </div>
+
+    </div>
+  </div>
+</section>
+ <!-- Project Section -->
+ <section class="project-section" id="projects">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-md-6 project-img mb-4 mb-md-0">
+      <a href="https://rawcdn.githack.com/prasanthini123/contructionnn/027d3d1528c671b5aca06858368c0fc784d22936/index.html"> <img src="images/pro3.png" alt="Project Image" data-aos="fade-up"></a> 
+      </div>
+
+      <!-- Right Text -->
+      <div class="col-md-6 project-text">
+        <h6>ILLUSTRATION</h6>
+        <h2>Even the all-powerful Pointing has no control</h2>
+        <p>Even the all-powerful Pointing has no control about the blind texts. It is an almost unorthographic life. One day however, a small line of blind text appeared.</p>
+        <a href="https://rawcdn.githack.com/prasanthini123/contructionnn/027d3d1528c671b5aca06858368c0fc784d22936/index.html">View Project</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ <!-- Project Section -->
+ <section class="project-section" id="projects">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-md-6 project-text" >
+        <h6>ILLUSTRATION</h6>
+        <h2>Even the all-powerful Pointing has no control</h2>
+        <p>Even the all-powerful Pointing has no control about the blind texts. It is an almost unorthographic life. One day however, a small line of blind text appeared.</p>
+        <a href="https://rawcdn.githack.com/prasanthini123/CADD_SOLUTION/31d7ac10f9c0037cded6974a5873bf8c455b8370/index.html">View Project</a>
+        
+      </div>
+
+      <!-- Right Text -->
+      <div  class="col-md-6 project-img mb-4 mb-md-0">
+       <a href="https://rawcdn.githack.com/prasanthini123/CADD_SOLUTION/31d7ac10f9c0037cded6974a5873bf8c455b8370/index.html"> <img src="images/pro4.png" alt="Project Image" data-aos="fade-up"></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+ <!-- Project Section -->
+ <section class="project-section"id="projects">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left Image -->
+      <div class="col-md-6 project-img mb-4 mb-md-0">
+      <a href="https://rawcdn.githack.com/prasanthini123/construction_website/91990d817afab27339c1732d0c31a33664d6944b/index.html"> <img src="images/pro5.png" alt="Project Image" data-aos="fade-up"></a> 
+      </div>
+
+      <!-- Right Text -->
+      <div class="col-md-6 project-text">
+        <h6>ILLUSTRATION</h6>
+        <h2>Even the all-powerful Pointing has no control</h2>
+        <p>Even the all-powerful Pointing has no control about the blind texts. It is an almost unorthographic life. One day however, a small line of blind text appeared.</p>
+        <a href="https://rawcdn.githack.com/prasanthini123/construction_website/91990d817afab27339c1732d0c31a33664d6944b/index.html">View Project</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="skills-section" id="skill">
+  <!-- Left Content -->
+  <div class="skills-content">
+    <h4>My Skills</h4>
+    <h2>Creative Web Development Solutions</h2>
+    <p>
+      As a passionate Web Developer, I specialize in crafting responsive, user-friendly, and visually appealing websites.
+      I focus on writing clean and efficient code while ensuring seamless user experiences across devices.
+    </p>
+    <p>
+      From front-end design to back-end logic, I deliver modern web solutions tailored to meet project needs with precision and creativity.
+    </p>
+    <a href="#projects" class="btn">View My Projects</a>
+  </div>
+
+  <!-- Right Circles -->
+  <div class="skills-circles">
+    <div class="circle-box">
+      <div class="circle" data-percent="90">
+        <i class="fa-brands fa-html5"></i>
+      </div>
+      <h3>HTML5 & CSS3</h3>
+    </div>
+
+    <div class="circle-box">
+      <div class="circle" data-percent="85">
+        <i class="fa-brands fa-js"></i>
+      </div>
+      <h3>JavaScript</h3>
+    </div>
+
+    <div class="circle-box">
+      <div class="circle" data-percent="70">
+        <i class="fa-brands fa-react"></i>
+      </div>
+      <h3>React.js</h3>
+    </div>
+
+    <div class="circle-box">
+      <div class="circle" data-percent="80">
+        <i class="fa-brands fa-node-js"></i>
+      </div>
+      <h3>Node.js</h3>
+    </div>
+  </div>
+</section>
+
+
+<h2 class="head">📖 My Journey</h2>
+
+<div class="timeline">
+  <div class="containerr left">
+    <div class="contentt slide-left">
+      <h3>10th Standard</h3>
+      <p>XYZ School, Year: 2015 – 2016</p>
+      <p>Scored: 90%</p>
+    </div>
+  </div>
+  <div class="containerr right">
+    <div class="contentt slide-right">
+      <h3>12th Standard</h3>
+      <p>ABC School, Year: 2017 – 2018</p>
+      <p>Scored: 85%</p>
+    </div>
+  </div>
+  <div class="containerr left">
+    <div class="contentt slide-left">
+      <h3>College</h3>
+      <p>B.Sc Mathematics, XYZ College</p>
+      <p>Year: 2018 – 2021</p>
+    </div>
+  </div>
+  <div class="containerr right">
+    <div class="contentt slide-right">
+      <h3>Work Experience</h3>
+      <p>Software Trainer, CADPOINT</p>
+      <p>Role: Teaching Frontend & Backend</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="footer" id="contact">
+  <div class="social">
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <h3>Contact Us</h3>
+  <p>prasanthinimarul@gmail.com</p>
+
+  <div class="copyright">
+    Copyright ©2025 All rights reserved | This template is made with 
+    <i class="fas fa-heart"></i> by Prasanthini
+  </div>
+</footer>
+  <script>
+    const menu = document.getElementById("menu");
+    const hamburger = document.getElementById("hamburger");
+
+    function toggleMenu() {
+      menu.classList.toggle("active");
+      hamburger.classList.toggle("active");
+    }
+
+    function closeMenu() {
+      menu.classList.remove("active");
+      hamburger.classList.remove("active");
+    }
+
+    // Changing text animation
+    const texts = ["PRASANTHINI", "WEB DEVELOPER", "DESIGNER", "FREELANCER"];
+    let index = 0;
+    const textElement = document.getElementById("changing-text");
+
+    setInterval(() => {
+      index = (index + 1) % texts.length;
+      textElement.textContent = texts[index];
+    }, 2500);
+  </script>
+ <!-- AOS Script -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+ <script>
+   AOS.init({
+     duration: 1000, // animation speed
+     once: true      // animate only once
+   });
+ </script>
+  <script>
+    function animateCircles() {
+      document.querySelectorAll(".circle").forEach(circle => {
+        let percent = circle.getAttribute("data-percent");
+        let current = 0;
+        let interval = setInterval(() => {
+          if (current >= percent) {
+            clearInterval(interval);
+          } else {
+            current++;
+            circle.style.background = `conic-gradient(#ff3c1c ${current}%, #eee ${current}%)`;
+          }
+        }, 20); // speed control
+      });
+    }
+
+    // Run animation when section enters viewport
+    function isInViewport(element) {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top < window.innerHeight && rect.bottom >= 0
+      );
+    }
+
+    let animated = false;
+    window.addEventListener("scroll", () => {
+      const section = document.querySelector(".skills-circles");
+      if (!animated && isInViewport(section)) {
+        animateCircles();
+        animated = true;
+      }
+    });
+  </script>
+
+  
+<script>
+  const containers = document.querySelectorAll(".containerr");
+  const contents = document.querySelectorAll(".contentt");
+
+  function checkTimeline() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    contents.forEach((box, i) => {
+      const boxTop = box.getBoundingClientRect().top;
+
+      if (boxTop < triggerBottom) {
+        setTimeout(() => {
+          box.classList.add("show");
+          containers[i].classList.add("active"); // paint the round
+        }, i * 300);
+      }
+    });
+  }
+
+  window.addEventListener("scroll", checkTimeline);
+  window.addEventListener("load", checkTimeline);
+</script>
+
+</body>
+</html>
